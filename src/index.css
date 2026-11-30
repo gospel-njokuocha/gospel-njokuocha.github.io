@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ink font-sans text-slate-200 antialiased;
+  }
+  ::selection {
+    background: rgba(0, 255, 156, 0.3);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid #00ff9c;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-24;
+  }
+  .card {
+    @apply rounded-2xl border border-white/10 bg-navy/80 backdrop-blur-sm transition duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-neon/40 hover:shadow-glow;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-neon text-ink hover:bg-white;
+  }
+  .btn-outline {
+    @apply border border-white/20 text-white hover:border-neon hover:text-neon;
+  }
+  .btn-ghost {
+    @apply border border-electric/40 text-electric hover:bg-electric/10;
+  }
+  .chip {
+    @apply rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-slate-300;
+  }
+}
+
+/* Animated grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 255, 156, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 156, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridMove 12s linear infinite;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+
+.scanline {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}

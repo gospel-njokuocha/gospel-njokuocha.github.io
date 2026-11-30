@@ -1,0 +1,91 @@
+import { ExternalLink, FileText, Github } from 'lucide-react'
+import { getIcon } from '../icons'
+
+function LinkButton({ href, icon: Icon, label, variant }) {
+  if (!href) {
+    return (
+      <span
+        className="btn cursor-not-allowed border border-dashed border-white/15 text-xs text-slate-500"
+        aria-disabled="true"
+        title="Link coming soon"
+      >
+        <Icon size={15} aria-hidden="true" />
+        {label}
+        <span className="sr-only"> (coming soon)</span>
+      </span>
+    )
+  }
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`btn text-xs ${variant}`}
+    >
+      <Icon size={15} aria-hidden="true" />
+      {label}
+    </a>
+  )
+}
+
+export default function ProjectCard({ project }) {
+  const Icon = getIcon(project.icon)
+  const accentText = project.accent === 'electric' ? 'text-electric' : 'text-neon'
+  const accentBg = project.accent === 'electric' ? 'bg-electric/10' : 'bg-neon/10'
+
+  return (
+    <article className="card card-hover flex flex-col overflow-hidden">
+      {/* Visual: terminal-style header */}
+      <div className="relative border-b border-white/10 bg-ink/70 p-4">
+        <div className="mb-3 flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-neon/70" />
+        </div>
+        <div className="flex items-center gap-3">
+          <span className={`rounded-lg p-3 ${accentBg} ${accentText}`}>
+            <Icon size={26} aria-hidden="true" />
+          </span>
+          <p className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs text-slate-400" aria-hidden="true">
+            <span className={accentText}>$ </span>
+            {project.command}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-display text-xl font-semibold text-white">{project.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
+
+        <div className="mt-5">
+          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">Tools used</h4>
+          <ul className="flex flex-wrap gap-2">
+            {project.tools.map((t) => (
+              <li key={t} className="chip">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-4">
+          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">Skills demonstrated</h4>
+          <ul className="space-y-1 text-sm text-slate-300">
+            {project.skills.map((s) => (
+              <li key={s} className="flex items-center gap-2">
+                <span className={`h-1 w-1 rounded-full ${project.accent === 'electric' ? 'bg-electric' : 'bg-neon'}`} aria-hidden="true" />
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-auto flex flex-wrap gap-2 pt-6">
+          <LinkButton href={project.links.project} icon={ExternalLink} label="View Project" variant="btn-primary" />
+          <LinkButton href={project.links.docs} icon={FileText} label="View Documentation" variant="btn-outline" />
+          <LinkButton href={project.links.github} icon={Github} label="View on GitHub" variant="btn-outline" />
+        </div>
+      </div>
+    </article>
+  )
+}
