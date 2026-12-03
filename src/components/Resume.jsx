@@ -27,7 +27,11 @@ export default function Resume() {
           </div>
 
           {available ? (
-            <a href={CV_URL} download className="btn btn-primary shrink-0">
+            <a 
+            href="/cv/Gospel_Njokuocha_Cybersecurity_CV.pdf"
+            download="Gospel_Njokuocha_Cybersecurity_CV.pdf"
+            className="btn btn-primary shrink-0"
+            >
               <Download size={18} aria-hidden="true" /> Download CV (PDF)
             </a>
           ) : (
