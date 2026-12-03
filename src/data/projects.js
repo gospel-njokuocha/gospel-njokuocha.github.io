@@ -20,7 +20,7 @@ export const PROJECTS = [
   {
     id: 'wireshark',
     title: 'Wireshark Network Traffic Analysis',
-    status: 'In Progress',
+    status: 'Completed',
     icon: 'Activity',
     accent: 'electric',
     command: 'dns && ip.src == <source>',
