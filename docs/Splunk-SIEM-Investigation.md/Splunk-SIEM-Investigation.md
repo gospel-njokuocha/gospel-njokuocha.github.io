@@ -100,3 +100,25 @@ This project is helping me understand how security analysts use SIEM platforms t
 Completed.
 
 More investigation results, screenshots, and technical findings will be added as the project develops.
+## 11. Practical Evidence and Screenshots
+
+### Splunk Search Interface
+![Splunk Search Interface](https://gospel-njokuocha.github.io/images/projects/splunk/splunk-search.png)
+
+### Failed Login Investigation
+![Failed Login Investigation](https://gospel-njokuocha.github.io/images/projects/splunk/failed-logins.png)
+
+### Targeted User Accounts
+![Targeted User Accounts](https://gospel-njokuocha.github.io/images/projects/splunk/targeted-accounts.png)
+
+### Authentication Timeline
+![Authentication Timeline](https://gospel-njokuocha.github.io/images/projects/splunk/authentication-timeline.png)
+
+### SOC Monitoring Dashboard
+![SOC Monitoring Dashboard](https://gospel-njokuocha.github.io/images/projects/splunk/soc-monitoring-dashboard.png)
+
+### Event Distribution
+![Event Distribution](https://gospel-njokuocha.github.io/images/projects/splunk/event-distribution.png)
+
+### PowerShell Investigation
+![PowerShell Investigation](https://gospel-njokuocha.github.io/images/projects/splunk/powershell-investigation.png)
