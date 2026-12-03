@@ -53,7 +53,9 @@ export const PROJECTS = [
       github: '',
     },
     linkNotes: {
-      project: 'Opens the public Bandit wargame (not a personal write-up).',
+      project: '',
+      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Ubuntu-Firewall-Configuration.md',
+      github: '',
     },
   },
   {
@@ -67,7 +69,9 @@ export const PROJECTS = [
       'Configuring and understanding firewall protection on Ubuntu, exploring firewall rules, network access restrictions, and basic Linux security hardening.',
     tools: ['Ubuntu', 'UFW', 'Linux', 'Network Security'],
     skills: ['Firewall rules', 'Access restriction', 'Basic hardening'],
-    links: { project: '', docs: '', github: '' },
+    links: { 
+      project: '', docs: '', github: '' 
+    },
   },
   {
     id: 'apache',
