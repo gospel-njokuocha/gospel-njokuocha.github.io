@@ -97,6 +97,6 @@ This project is helping me understand how security analysts use SIEM platforms t
 
 ## 10. Project Status
 
-In Progress.
+Completed.
 
 More investigation results, screenshots, and technical findings will be added as the project develops.
