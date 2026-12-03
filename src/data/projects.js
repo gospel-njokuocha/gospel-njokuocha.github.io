@@ -84,6 +84,10 @@ export const PROJECTS = [
       'Building and deploying a basic restaurant website using HTML and CSS on an Ubuntu machine running Apache Web Server.',
     tools: ['Ubuntu', 'Apache', 'HTML', 'CSS'],
     skills: ['Web server setup', 'Static site deployment', 'Basic web administration'],
-    links: { project: '', docs: '', github: '' },
+    links: { 
+      project: '',
+      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Ubuntu-Apache-Web-Server.md',
+      github: '',
+    },
   },
 ]
