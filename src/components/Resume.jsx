@@ -24,6 +24,7 @@ export default function Resume() {
             </div>
           </div>
 
+
           <a
             href="/cv/Gospel_Njokuocha_Cybersecurity_CV.pdf"
             download="Gospel_Njokuocha_Cybersecurity_CV.pdf"
