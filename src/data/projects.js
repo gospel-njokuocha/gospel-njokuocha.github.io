@@ -49,7 +49,7 @@ export const PROJECTS = [
     skills: ['File permissions', 'File discovery', 'Remote access basics'],
     links: {
       project: 'https://overthewire.org/wargames/bandit/',
-      docs: '',
+      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/OverTheWire-Bandit-Linux-Challenges.md',
       github: '',
     },
     linkNotes: {
