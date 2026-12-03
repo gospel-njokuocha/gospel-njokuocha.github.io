@@ -70,7 +70,9 @@ export const PROJECTS = [
     tools: ['Ubuntu', 'UFW', 'Linux', 'Network Security'],
     skills: ['Firewall rules', 'Access restriction', 'Basic hardening'],
     links: { 
-      project: '', docs: '', github: '' 
+      project: '',
+      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Ubuntu-Firewall-Configuration.md',
+      github: '',
     },
   },
   {
