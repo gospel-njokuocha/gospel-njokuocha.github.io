@@ -15,7 +15,7 @@ export const PROJECTS = [
     skills: ['Log searching', 'Event correlation', 'Investigation workflow'],
     links: {
       project: '',
-      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Splunk-SIEM-Investigation.md',
+      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Splunk-SIEM-Investigation.md/Splunk-SIEM-Investigation.md',
       github: '',
     },
   },
