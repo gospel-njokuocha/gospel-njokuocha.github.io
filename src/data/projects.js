@@ -7,6 +7,7 @@ export const PROJECTS = [
   {
     id: 'splunk-siem',
     title: 'Splunk SIEM Investigation',
+    status: 'Completed',
     icon: 'Search',
     accent: 'neon',
     command: 'index=* | stats count by sourcetype',
@@ -19,6 +20,7 @@ export const PROJECTS = [
   {
     id: 'wireshark',
     title: 'Wireshark Network Traffic Analysis',
+    status: 'In Progress',
     icon: 'Activity',
     accent: 'electric',
     command: 'dns && ip.src == <source>',
@@ -31,6 +33,7 @@ export const PROJECTS = [
   {
     id: 'bandit',
     title: 'OverTheWire Bandit Linux Challenges',
+    status: 'Completed',
     icon: 'Terminal',
     accent: 'neon',
     command: 'ssh bandit0@bandit.labs.overthewire.org -p 2220',
@@ -44,6 +47,7 @@ export const PROJECTS = [
   {
     id: 'ufw',
     title: 'Ubuntu Firewall Configuration',
+    status: 'In Progress',
     icon: 'ShieldAlert',
     accent: 'electric',
     command: 'sudo ufw status verbose',
@@ -56,6 +60,7 @@ export const PROJECTS = [
   {
     id: 'apache',
     title: 'Ubuntu Apache Web Server',
+    status: 'In Progress',
     icon: 'Server',
     accent: 'neon',
     command: 'sudo systemctl status apache2',
