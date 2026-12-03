@@ -15,7 +15,10 @@ export const PROJECTS = [
       'Hands-on experience using Splunk to explore security logs, investigate suspicious activities, analyse events, and develop SOC investigation skills.',
     tools: ['Splunk', 'SIEM', 'Log Analysis', 'Security Monitoring'],
     skills: ['Log searching', 'Event correlation', 'Investigation workflow'],
-    links: { project: '', docs: '', github: '' },
+    links: { 
+      project: '',
+      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Splunk-SIEM-Investigation.md',
+      github: '',
   },
   {
     id: 'wireshark',
