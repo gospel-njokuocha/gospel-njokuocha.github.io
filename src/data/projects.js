@@ -1,7 +1,5 @@
-// Links: leave as '' until a real URL exists. Empty links render as a disabled
-// "Coming soon" button, so nothing is fabricated. To publish a link, paste the URL.
-//
-// `command` is purely decorative (shown in the card's terminal header).
+// Links: leave empty until a real URL exists.
+// The command field is decorative and appears in each project card.
 
 export const PROJECTS = [
   {
@@ -15,10 +13,11 @@ export const PROJECTS = [
       'Hands-on experience using Splunk to explore security logs, investigate suspicious activities, analyse events, and develop SOC investigation skills.',
     tools: ['Splunk', 'SIEM', 'Log Analysis', 'Security Monitoring'],
     skills: ['Log searching', 'Event correlation', 'Investigation workflow'],
-    links: { 
+    links: {
       project: '',
       docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Splunk-SIEM-Investigation.md',
       github: '',
+    },
   },
   {
     id: 'wireshark',
@@ -44,8 +43,14 @@ export const PROJECTS = [
       'Hands-on Linux security learning through OverTheWire Bandit challenges. Practising Linux commands, file permissions, SSH connections, file discovery, and basic security concepts.',
     tools: ['Linux', 'SSH', 'Bash', 'Command Line'],
     skills: ['File permissions', 'File discovery', 'Remote access basics'],
-    links: { project: 'https://overthewire.org/wargames/bandit/', docs: '', github: '' },
-    linkNotes: { project: 'Opens the public Bandit wargame (not a personal write-up).' },
+    links: {
+      project: 'https://overthewire.org/wargames/bandit/',
+      docs: '',
+      github: '',
+    },
+    linkNotes: {
+      project: 'Opens the public Bandit wargame (not a personal write-up).',
+    },
   },
   {
     id: 'ufw',
