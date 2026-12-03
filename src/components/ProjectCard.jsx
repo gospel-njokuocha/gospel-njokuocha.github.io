@@ -15,6 +15,7 @@ function LinkButton({ href, icon: Icon, label, variant }) {
       </span>
     )
   }
+
   return (
     <a
       href={href}
@@ -33,19 +34,34 @@ export default function ProjectCard({ project }) {
   const accentText = project.accent === 'electric' ? 'text-electric' : 'text-neon'
   const accentBg = project.accent === 'electric' ? 'bg-electric/10' : 'bg-neon/10'
 
+  const status = project.status || 'In Progress'
+  const completed = status === 'Completed'
+
   return (
     <article className="card card-hover flex flex-col overflow-hidden">
-      {/* Visual: terminal-style header */}
+
       <div className="relative border-b border-white/10 bg-ink/70 p-4">
-        <div className="mb-3 flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-neon/70" />
+        <div className="mb-3 flex items-center justify-between">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-neon/70" />
+          </div>
+
+          <span className={`rounded-full px-3 py-1 text-xs font-medium ${
+            completed
+              ? 'bg-neon/10 text-neon'
+              : 'bg-electric/10 text-electric'
+          }`}>
+            {status}
+          </span>
         </div>
+
         <div className="flex items-center gap-3">
           <span className={`rounded-lg p-3 ${accentBg} ${accentText}`}>
             <Icon size={26} aria-hidden="true" />
           </span>
+
           <p className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs text-slate-400" aria-hidden="true">
             <span className={accentText}>$ </span>
             {project.command}
@@ -54,38 +70,72 @@ export default function ProjectCard({ project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-semibold text-white">{project.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
+        <h3 className="font-display text-xl font-semibold text-white">
+          {project.title}
+        </h3>
+
+        <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          {project.description}
+        </p>
 
         <div className="mt-5">
-          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">Tools used</h4>
+          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">
+            Tools used
+          </h4>
+
           <ul className="flex flex-wrap gap-2">
-            {project.tools.map((t) => (
-              <li key={t} className="chip">
-                {t}
+            {project.tools.map((tool) => (
+              <li key={tool} className="chip">
+                {tool}
               </li>
             ))}
           </ul>
         </div>
 
         <div className="mt-4">
-          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">Skills demonstrated</h4>
+          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">
+            Skills demonstrated
+          </h4>
+
           <ul className="space-y-1 text-sm text-slate-300">
-            {project.skills.map((s) => (
-              <li key={s} className="flex items-center gap-2">
-                <span className={`h-1 w-1 rounded-full ${project.accent === 'electric' ? 'bg-electric' : 'bg-neon'}`} aria-hidden="true" />
-                {s}
+            {project.skills.map((skill) => (
+              <li key={skill} className="flex items-center gap-2">
+                <span
+                  className={`h-1 w-1 rounded-full ${
+                    project.accent === 'electric' ? 'bg-electric' : 'bg-neon'
+                  }`}
+                  aria-hidden="true"
+                />
+                {skill}
               </li>
             ))}
           </ul>
         </div>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-6">
-          <LinkButton href={project.links.project} icon={ExternalLink} label="View Project" variant="btn-primary" />
-          <LinkButton href={project.links.docs} icon={FileText} label="View Documentation" variant="btn-outline" />
-          <LinkButton href={project.links.github} icon={Github} label="View on GitHub" variant="btn-outline" />
+          <LinkButton
+            href={project.links.project}
+            icon={ExternalLink}
+            label="View Project"
+            variant="btn-primary"
+          />
+
+          <LinkButton
+            href={project.links.docs}
+            icon={FileText}
+            label="Documentation"
+            variant="btn-outline"
+          />
+
+          <LinkButton
+            href={project.links.github}
+            icon={Github}
+            label="GitHub"
+            variant="btn-outline"
+          />
         </div>
       </div>
     </article>
   )
 }
+```
