@@ -16,6 +16,7 @@ function LinkButton({ href, icon: Icon, label, variant }) {
     )
   }
 
+  
   return (
     <a
       href={href}
