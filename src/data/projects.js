@@ -30,7 +30,11 @@ export const PROJECTS = [
       'Practical network traffic analysis using Wireshark. Investigating network communications, identifying source IP addresses, examining DNS queries, and understanding network protocols.',
     tools: ['Wireshark', 'Network Analysis', 'DNS', 'TCP/IP'],
     skills: ['Packet analysis', 'DNS query inspection', 'IP investigation'],
-    links: { project: '', docs: '', github: '' },
+    links: { 
+      project: '',
+      docs: 'https://github.com/gospel-njokuocha/gospel-njokuocha.github.io/blob/main/docs/Wireshark-Network-Traffic-Analysis.md',
+      github: '',
+    },
   },
   {
     id: 'bandit',
