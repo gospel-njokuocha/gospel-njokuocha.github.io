@@ -16,7 +16,6 @@ function LinkButton({ href, icon: Icon, label, variant }) {
     )
   }
 
-
   return (
     <a
       href={href}
@@ -30,6 +29,62 @@ function LinkButton({ href, icon: Icon, label, variant }) {
   )
 }
 
+const splunkScreenshots = [
+  {
+    name: 'Splunk Search Interface',
+    file: 'splunk-search.png',
+  },
+  {
+    name: 'Failed Login Investigation',
+    file: 'failed-logins.png',
+  },
+  {
+    name: 'Targeted User Accounts',
+    file: 'targeted-accounts.png',
+  },
+  {
+    name: 'Successful Login Investigation',
+    file: 'successful-logins.png',
+  },
+  {
+    name: 'SOC Monitoring Dashboard',
+    file: 'soc-monitoring-dashboard.png',
+  },
+]
+
+function ProjectScreenshots() {
+  return (
+    <div className="mt-6">
+      <h4 className="mb-3 font-mono text-xs uppercase tracking-wider text-muted">
+        Practical evidence & screenshots
+      </h4>
+
+      <div className="grid grid-cols-2 gap-3">
+        {splunkScreenshots.map((screenshot) => (
+          <a
+            key={screenshot.file}
+            href={`/images/projects/splunk/${screenshot.file}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group overflow-hidden rounded-lg border border-white/10 bg-ink/70"
+          >
+            <img
+              src={`/images/projects/splunk/${screenshot.file}`}
+              alt={screenshot.name}
+              loading="lazy"
+              className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+
+            <span className="block p-2 text-xs text-slate-300">
+              {screenshot.name}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function ProjectCard({ project }) {
   const Icon = getIcon(project.icon)
   const accentText = project.accent === 'electric' ? 'text-electric' : 'text-neon'
@@ -40,7 +95,6 @@ export default function ProjectCard({ project }) {
 
   return (
     <article className="card card-hover flex flex-col overflow-hidden">
-
       <div className="relative border-b border-white/10 bg-ink/70 p-4">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -49,11 +103,13 @@ export default function ProjectCard({ project }) {
             <span className="h-2.5 w-2.5 rounded-full bg-neon/70" />
           </div>
 
-          <span className={`rounded-full px-3 py-1 text-xs font-medium ${
-            completed
-              ? 'bg-neon/10 text-neon'
-              : 'bg-electric/10 text-electric'
-          }`}>
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-medium ${
+              completed
+                ? 'bg-neon/10 text-neon'
+                : 'bg-electric/10 text-electric'
+            }`}
+          >
             {status}
           </span>
         </div>
@@ -63,7 +119,10 @@ export default function ProjectCard({ project }) {
             <Icon size={26} aria-hidden="true" />
           </span>
 
-          <p className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs text-slate-400" aria-hidden="true">
+          <p
+            className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs text-slate-400"
+            aria-hidden="true"
+          >
             <span className={accentText}>$ </span>
             {project.command}
           </p>
@@ -112,6 +171,8 @@ export default function ProjectCard({ project }) {
             ))}
           </ul>
         </div>
+
+        {project.id === 'splunk-siem' && <ProjectScreenshots />}
 
         <div className="mt-auto flex flex-wrap gap-2 pt-6">
           <LinkButton
