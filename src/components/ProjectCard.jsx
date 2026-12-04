@@ -43,12 +43,16 @@ const splunkScreenshots = [
     file: 'targeted-accounts.png',
   },
   {
-    name: 'Successful Login Investigation',
-    file: 'successful-logins.png',
-  },
-  {
     name: 'SOC Monitoring Dashboard',
     file: 'soc-monitoring-dashboard.png',
+  },
+  {
+    name: 'Authentication Timeline',
+    file: 'authentication-timeline.png',
+  },
+  {
+    name: 'Event Distribution',
+    file: 'event-distribution.png',
   },
 ]
 
