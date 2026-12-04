@@ -31,24 +31,28 @@ function LinkButton({ href, icon: Icon, label, variant }) {
 
 const splunkScreenshots = [
   {
-    name: 'Failed Login Investigation',
-    file: 'Failed Login Investigation.png',
+    name: 'Authentication Timeline', 
+    file: 'authentication-timeline.png',
   },
   {
-    name: 'Targeted User Account',
-    file: 'Targeted User Account.png',
+    name: 'Event Distribution', 
+    file: 'event-distribution.png',
   },
   {
-    name: 'SOC Monitoring Dashboard',
-    file: 'SOC Monitoring dashboard.png',
+    name: 'Failed Login Investigation', 
+    file: 'failed-logins.png',
   },
   {
-    name: 'Authentication Timeline',
-    file: 'Authentication Timeline.png',
+    name: 'PowerShell Investigation', 
+    file: 'powershell-investigation.png',
   },
   {
-    name: 'Event Distribution',
-    file: 'Event Distribution.png',
+    name: 'SOC Monitoring Dashboard', 
+    file: 'soc-monitoring-dashboard.png',
+  },
+  {
+    name: 'Targeted User Accounts', 
+    file: 'targeted-accounts.png',
   },
 ]
 
