@@ -1,78 +1,117 @@
-import { Award, ExternalLink, ImageIcon } from 'lucide-react'
+import { Award, BookOpen, ShieldCheck, Terminal, Network, Search } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 
-// Fill these in when you have them.
-const CERTIFICATE_IMAGE = '' // e.g. '/certs/cisco-intro-cybersecurity.png' (place file in public/certs/)
-const VERIFY_URL = '' // e.g. your Credly / Cisco verification link
+const formalTraining = [
+  {
+    title: 'Introduction to Cybersecurity',
+    provider: 'Cisco Networking Academy',
+    status: 'Completed',
+    description: 'Foundational cybersecurity concepts, threats, vulnerabilities and security practices.',
+  },
+  {
+    title: 'Certified in Cybersecurity (CC)',
+    provider: 'ISC2',
+    status: 'Planned',
+    description: 'Preparing to pursue the entry-level ISC2 cybersecurity certification.',
+  },
+]
+
+const practicalTraining = [
+  {
+    icon: ShieldCheck,
+    title: 'Splunk SIEM Investigation',
+    description: 'Security event searches, failed login investigations, authentication timelines and SOC dashboard development.',
+  },
+  {
+    icon: Network,
+    title: 'Wireshark Network Traffic Analysis',
+    description: 'Packet inspection, display filters, DNS queries and network traffic investigation.',
+  },
+  {
+    icon: Terminal,
+    title: 'OverTheWire Bandit Linux Challenges',
+    description: 'Linux command-line practice, file permissions, SSH and basic system navigation.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Ubuntu Firewall Configuration',
+    description: 'Hands-on firewall configuration and network access control using UFW.',
+  },
+  {
+    icon: Search,
+    title: 'Ubuntu Apache Web Server',
+    description: 'Web server installation, configuration and basic website hosting.',
+  },
+]
 
 export default function Certifications() {
   return (
     <section id="certifications" className="section bg-navy/40">
       <div className="container-x">
-        <SectionHeading eyebrow="training --certs" title="Certifications and training" />
+        <SectionHeading
+          eyebrow="training --certs"
+          title="Certifications and professional development"
+          subtitle="Formal cybersecurity training and practical exercises supporting my journey into cybersecurity."
+        />
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <article className="card card-hover overflow-hidden">
-            <div className="flex aspect-[16/9] items-center justify-center border-b border-white/10 bg-ink/70">
-              {CERTIFICATE_IMAGE ? (
-                <img
-                  src={CERTIFICATE_IMAGE}
-                  alt="Cisco Introduction to Cybersecurity certificate"
-                  className="h-full w-full object-contain"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="text-center text-muted">
-                  <ImageIcon className="mx-auto mb-2" size={32} aria-hidden="true" />
-                  <p className="font-mono text-xs">Certificate image placeholder</p>
-                </div>
-              )}
-            </div>
-            <div className="p-6">
-              <div className="flex items-center gap-3">
-                <span className="rounded-lg bg-neon/10 p-2 text-neon">
-                  <Award size={22} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-white">
-                    Cisco Introduction to Cybersecurity
-                  </h3>
-                  <p className="text-sm text-muted">Cisco Networking Academy</p>
-                </div>
-              </div>
-              <div className="mt-5">
-                {VERIFY_URL ? (
-                  <a href={VERIFY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline text-xs">
-                    <ExternalLink size={15} aria-hidden="true" /> Verify certificate
-                  </a>
-                ) : (
-                  <span
-                    className="btn cursor-not-allowed border border-dashed border-white/15 text-xs text-slate-500"
-                    aria-disabled="true"
-                  >
-                    Verification link coming soon
+        <div className="mb-12">
+          <h3 className="mb-5 flex items-center gap-3 font-display text-xl font-semibold text-white">
+            <Award className="text-neon" size={22} />
+            Formal training and certifications
+          </h3>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {formalTraining.map((item) => (
+              <article key={item.title} className="card card-hover p-6">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span className="rounded-lg bg-neon/10 p-3 text-neon">
+                    <Award size={24} />
                   </span>
-                )}
-              </div>
-            </div>
-          </article>
+                  <span className="rounded-full border border-white/10 px-3 py-1 font-mono text-xs text-neon">
+                    {item.status}
+                  </span>
+                </div>
 
-          <div className="card p-6">
-            <h3 className="mb-4 font-display text-lg font-semibold text-white">Additional training and learning</h3>
-            <ul className="space-y-3 text-slate-300">
-              {[
-                'Cybersecurity fundamentals',
-                'SOC Analyst learning roadmap',
-                'Linux and Ubuntu administration',
-                'Network traffic analysis',
-                'Security monitoring and incident investigation',
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+                <h4 className="font-display text-lg font-semibold text-white">
+                  {item.title}
+                </h4>
+
+                <p className="mt-1 text-sm text-electric">{item.provider}</p>
+
+                <p className="mt-4 text-sm leading-6 text-slate-300">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="mb-5 flex items-center gap-3 font-display text-xl font-semibold text-white">
+            <BookOpen className="text-neon" size={22} />
+            Hands-on training and practical labs
+          </h3>
+
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {practicalTraining.map((item) => {
+              const Icon = item.icon
+
+              return (
+                <article key={item.title} className="card card-hover p-6">
+                  <span className="mb-4 inline-flex rounded-lg bg-neon/10 p-3 text-neon">
+                    <Icon size={23} />
+                  </span>
+
+                  <h4 className="font-display text-base font-semibold text-white">
+                    {item.title}
+                  </h4>
+
+                  <p className="mt-3 text-sm leading-6 text-slate-300">
+                    {item.description}
+                  </p>
+                </article>
+              )
+            })}
           </div>
         </div>
       </div>
