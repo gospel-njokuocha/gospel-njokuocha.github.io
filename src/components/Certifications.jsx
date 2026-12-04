@@ -1,6 +1,7 @@
 import { Award, BookOpen, ShieldCheck, Terminal, Network, Search } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 
+const CISCO_CERTIFICATE = '/certs/Cisco-Introduction-to-Cybersecurity.pdf'
 const formalTraining = [
   {
     title: 'Introduction to Cybersecurity',
@@ -81,6 +82,16 @@ export default function Certifications() {
                 <p className="mt-4 text-sm leading-6 text-slate-300">
                   {item.description}
                 </p>
+                {item.provider === 'Cisco Networking Academy' && (
+                <a
+                  href={CISCO_CERTIFICATE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline mt-5 inline-flex text-xs"
+                >
+                  View Cisco Certificate
+                </a>
+)}
               </article>
             ))}
           </div>
