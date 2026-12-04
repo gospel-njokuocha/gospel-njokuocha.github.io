@@ -31,10 +31,6 @@ function LinkButton({ href, icon: Icon, label, variant }) {
 
 const splunkScreenshots = [
   {
-    name: 'Splunk Search Interface',
-    file: 'Splunk search interface.png',
-  },
-  {
     name: 'Failed Login Investigation',
     file: 'Failed Login Investigation.png',
   },
