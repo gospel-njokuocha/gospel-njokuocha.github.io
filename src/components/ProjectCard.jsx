@@ -1,17 +1,102 @@
-import { ExternalLink, FileText, Github } from 'lucide-react'
+import { useState } from 'react'
+import { ExternalLink, FileText, Github, X } from 'lucide-react'
 import { getIcon } from '../icons'
+
+const PROJECT_SCREENSHOTS = {
+  'splunk-siem': [
+    'authentication-timeline.png',
+    'event-distribution.png',
+    'failed-logins.png',
+    'powershell-investigation.png',
+    'soc-monitoring-dashboard.png',
+    'targeted-accounts.png',
+  ],
+
+  wireshark: [
+    'wireshark-interface.png',
+    'dns-query-analysis.png',
+    'network-traffic.png',
+    'packet-analysis.png',
+    'source-ip-analysis.png',
+  ],
+
+  bandit: [
+    'ssh-connection.png',
+    'linux-command.png',
+    'file-discovery.png',
+    'file-permissions.png',
+    'bandit-level-completion.png',
+  ],
+
+  ufw: [
+    'ufw-installation.png',
+    'firewall-status.png',
+    'firewall-enabled.png',
+    'firewall-rules.png',
+    'firewall-configuration.png',
+  ],
+
+  apache: [
+    'apache-installation.png',
+    'apache-service-status.png',
+    'website-html-code.png',
+  ],
+}
+
+function ProjectGallery({ project, onClose }) {
+  const screenshots = PROJECT_SCREENSHOTS[project.id] || []
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] overflow-y-auto bg-[#050914]/95 p-4 backdrop-blur-md sm:p-8"
+      onClick={onClose}
+    >
+      <div className="mx-auto max-w-6xl" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-6 flex justify-end">
+          <button
+            onClick={onClose}
+            className="rounded-full border border-white/20 bg-white/5 p-3 text-white transition hover:border-neon hover:text-neon"
+            aria-label="Close project gallery"
+          >
+            <X size={22} />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {screenshots.map((file) => {
+            const folder = project.id === 'splunk-siem' ? 'splunk' : project.id
+
+            const imagePath = `/images/projects/${folder}/${file}`
+
+            return (
+              <a
+                key={file}
+                href={imagePath}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-neon/50"
+              >
+                <img
+                  src={imagePath}
+                  alt="Project screenshot"
+                  loading="lazy"
+                  className="w-full object-contain"
+                />
+              </a>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function LinkButton({ href, icon: Icon, label, variant }) {
   if (!href) {
     return (
-      <span
-        className="btn cursor-not-allowed border border-dashed border-white/15 text-xs text-slate-500"
-        aria-disabled="true"
-        title="Link coming soon"
-      >
-        <Icon size={15} aria-hidden="true" />
+      <span className="btn cursor-not-allowed border border-dashed border-white/15 text-xs text-slate-500">
+        <Icon size={15} />
         {label}
-        <span className="sr-only"> (coming soon)</span>
       </span>
     )
   }
@@ -23,184 +108,142 @@ function LinkButton({ href, icon: Icon, label, variant }) {
       rel="noopener noreferrer"
       className={`btn text-xs ${variant}`}
     >
-      <Icon size={15} aria-hidden="true" />
+      <Icon size={15} />
       {label}
     </a>
   )
 }
 
-const splunkScreenshots = [
-  {
-    name: 'Authentication Timeline', 
-    file: 'authentication-timeline.png',
-  },
-  {
-    name: 'Event Distribution', 
-    file: 'event-distribution.png',
-  },
-  {
-    name: 'Failed Login Investigation', 
-    file: 'failed-logins.png',
-  },
-  {
-    name: 'PowerShell Investigation', 
-    file: 'powershell-investigation.png',
-  },
-  {
-    name: 'SOC Monitoring Dashboard', 
-    file: 'soc-monitoring-dashboard.png',
-  },
-  {
-    name: 'Targeted User Accounts', 
-    file: 'targeted-accounts.png',
-  },
-]
-
-function ProjectScreenshots() {
-  return (
-    <div className="mt-6">
-      <h4 className="mb-3 font-mono text-xs uppercase tracking-wider text-muted">
-        Practical evidence & screenshots
-      </h4>
-
-      <div className="grid grid-cols-2 gap-3">
-        {splunkScreenshots.map((screenshot) => (
-          <a
-            key={screenshot.file}
-            href={`/images/projects/splunk/${screenshot.file}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group overflow-hidden rounded-lg border border-white/10 bg-ink/70"
-          >
-            <img
-              src={`/images/projects/splunk/${screenshot.file}`}
-              alt={screenshot.name}
-              loading="lazy"
-              className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-
-            <span className="block p-2 text-xs text-slate-300">
-              {screenshot.name}
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 export default function ProjectCard({ project }) {
+  const [galleryOpen, setGalleryOpen] = useState(false)
+
   const Icon = getIcon(project.icon)
-  const accentText = project.accent === 'electric' ? 'text-electric' : 'text-neon'
-  const accentBg = project.accent === 'electric' ? 'bg-electric/10' : 'bg-neon/10'
+
+  const accentText =
+    project.accent === 'electric' ? 'text-electric' : 'text-neon'
+
+  const accentBg =
+    project.accent === 'electric' ? 'bg-electric/10' : 'bg-neon/10'
 
   const status = project.status || 'In Progress'
   const completed = status === 'Completed'
 
+  const hasScreenshots =
+    (PROJECT_SCREENSHOTS[project.id] || []).length > 0
+
   return (
-    <article className="card card-hover flex flex-col overflow-hidden">
-      <div className="relative border-b border-white/10 bg-ink/70 p-4">
-        <div className="mb-3 flex items-center justify-between">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-neon/70" />
+    <>
+      <article className="card card-hover flex flex-col overflow-hidden">
+        <div className="relative border-b border-white/10 bg-ink/70 p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-neon/70" />
+            </div>
+
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-medium ${
+                completed
+                  ? 'bg-neon/10 text-neon'
+                  : 'bg-electric/10 text-electric'
+              }`}
+            >
+              {status}
+            </span>
           </div>
 
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
-              completed
-                ? 'bg-neon/10 text-neon'
-                : 'bg-electric/10 text-electric'
-            }`}
-          >
-            {status}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className={`rounded-lg p-3 ${accentBg} ${accentText}`}>
+              <Icon size={26} />
+            </span>
+
+            <p className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs text-slate-400">
+              <span className={accentText}>$ </span>
+              {project.command}
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className={`rounded-lg p-3 ${accentBg} ${accentText}`}>
-            <Icon size={26} aria-hidden="true" />
-          </span>
+        <div className="flex flex-1 flex-col p-6">
+          <h3 className="font-display text-xl font-semibold text-white">
+            {project.title}
+          </h3>
 
-          <p
-            className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-xs text-slate-400"
-            aria-hidden="true"
-          >
-            <span className={accentText}>$ </span>
-            {project.command}
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            {project.description}
           </p>
+
+          <div className="mt-5">
+            <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">
+              Tools used
+            </h4>
+
+            <ul className="flex flex-wrap gap-2">
+              {project.tools.map((tool) => (
+                <li key={tool} className="chip">
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-4">
+            <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">
+              Skills demonstrated
+            </h4>
+
+            <ul className="space-y-1 text-sm text-slate-300">
+              {project.skills.map((skill) => (
+                <li key={skill} className="flex items-center gap-2">
+                  <span
+                    className={`h-1 w-1 rounded-full ${
+                      project.accent === 'electric'
+                        ? 'bg-electric'
+                        : 'bg-neon'
+                    }`}
+                  />
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-auto flex flex-wrap gap-2 pt-6">
+            <button
+              onClick={() => setGalleryOpen(true)}
+              disabled={!hasScreenshots}
+              className={`btn btn-primary text-xs ${
+                !hasScreenshots ? 'cursor-not-allowed opacity-50' : ''
+              }`}
+            >
+              <ExternalLink size={15} />
+              View Project
+            </button>
+
+            <LinkButton
+              href={project.links.docs}
+              icon={FileText}
+              label="Documentation"
+              variant="btn-outline"
+            />
+
+            <LinkButton
+              href={project.links.github}
+              icon={Github}
+              label="GitHub"
+              variant="btn-outline"
+            />
+          </div>
         </div>
-      </div>
+      </article>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-semibold text-white">
-          {project.title}
-        </h3>
-
-        <p className="mt-3 text-sm leading-relaxed text-slate-300">
-          {project.description}
-        </p>
-
-        <div className="mt-5">
-          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">
-            Tools used
-          </h4>
-
-          <ul className="flex flex-wrap gap-2">
-            {project.tools.map((tool) => (
-              <li key={tool} className="chip">
-                {tool}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-4">
-          <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-muted">
-            Skills demonstrated
-          </h4>
-
-          <ul className="space-y-1 text-sm text-slate-300">
-            {project.skills.map((skill) => (
-              <li key={skill} className="flex items-center gap-2">
-                <span
-                  className={`h-1 w-1 rounded-full ${
-                    project.accent === 'electric' ? 'bg-electric' : 'bg-neon'
-                  }`}
-                  aria-hidden="true"
-                />
-                {skill}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {project.id === 'splunk-siem' && <ProjectScreenshots />}
-
-        <div className="mt-auto flex flex-wrap gap-2 pt-6">
-          <LinkButton
-            href={project.links.project}
-            icon={ExternalLink}
-            label="View Project"
-            variant="btn-primary"
-          />
-
-          <LinkButton
-            href={project.links.docs}
-            icon={FileText}
-            label="Documentation"
-            variant="btn-outline"
-          />
-
-          <LinkButton
-            href={project.links.github}
-            icon={Github}
-            label="GitHub"
-            variant="btn-outline"
-          />
-        </div>
-      </div>
-    </article>
+      {galleryOpen && (
+        <ProjectGallery
+          project={project}
+          onClose={() => setGalleryOpen(false)}
+        />
+      )}
+    </>
   )
 }
