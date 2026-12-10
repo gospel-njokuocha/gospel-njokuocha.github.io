@@ -29,7 +29,7 @@ jobs:
 
       - name: Build website
         run: npm run build
-         env:
+        env:
           VITE_GITHUB_USERNAME: ${{ vars.VITE_GITHUB_USERNAME }}
 
       - name: Upload website
@@ -48,3 +48,4 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        
